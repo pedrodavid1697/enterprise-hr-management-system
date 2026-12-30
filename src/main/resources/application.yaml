@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: hr-management-system
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/hr_management_system}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate #none-validate version baselines
+    show-sql: false #can be checked later
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+#    baseline-on-migrate: true -- created issue at docker db dump
+#    baseline-version: 6
+    clean-disabled: true
+
+
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+
+logging:
+  file:
+    name: logs/hr-management-system.log
+  level:
+    root: INFO
+    com.example.hr_management_system: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  security:
+    jwt:
+
+      secret: ${JWT_SECRET}
+      expiration: 3600            #Access token: 15 min
+      refresh-expiration: 604800  #Refresh token: 7 days
+
+
+
