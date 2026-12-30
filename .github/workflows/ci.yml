@@ -32,8 +32,8 @@ jobs:
 
         env:
           POSTGRES_DB: hr_management_system
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_USER: ${{ secrets.DB_USERNAME }}
+          POSTGRES_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
         ports:
           - 5432:5432
@@ -46,12 +46,12 @@ jobs:
 
     # Temporary CI environment variables
     env:
-      DB_USERNAME: postgres
-      DB_PASSWORD: ci-only-password
+      DB_USERNAME: ${{ secrets.DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
       # Base64 encoding of a test-only 32-byte key.
       # Never use this value in production.
-      JWT_SECRET: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
     steps:
 
